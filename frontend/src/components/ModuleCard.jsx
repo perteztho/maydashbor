@@ -6,8 +6,8 @@ import { toast } from 'sonner';
 
 export const ModuleCard = ({ id, title, description, icon: Icon, gradient, features, onOpen }) => {
   const handleOpenModule = () => {
-    // Allow supply, contacts, and calendar modules to open
-    if ((id === 'supply' || id === 'contacts' || id === 'calendar') && onOpen) {
+    // Allow supply, contacts, calendar, and documents modules to open
+    if ((id === 'supply' || id === 'contacts' || id === 'calendar' || id === 'documents') && onOpen) {
       onOpen(id);
     } else {
       toast.success(`Opening ${title}...`, {
