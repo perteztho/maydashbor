@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
-import { Moon, Sun, Bell } from 'lucide-react';
+import React from 'react';
+import { Moon, Sun } from 'lucide-react';
 
 export const Header = ({ isDarkMode, onToggleDarkMode }) => {
-  const [notificationCount] = useState(1);
-
   return (
     <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/90 border-b border-border shadow-sm">
       <div className="flex items-center justify-between px-6 sm:px-8 lg:px-12 py-4 max-w-7xl mx-auto">
@@ -35,19 +33,6 @@ export const Header = ({ isDarkMode, onToggleDarkMode }) => {
               <Sun className="h-5 w-5 text-yellow-400" />
             ) : (
               <Moon className="h-5 w-5 text-gray-700" />
-            )}
-          </button>
-          
-          {/* Notification Bell */}
-          <button
-            className="p-2 rounded-full hover:bg-accent relative transition-all duration-200 hover:scale-105"
-            aria-label="Notifications"
-          >
-            <Bell className="h-5 w-5 text-gray-700 dark:text-gray-300" />
-            {notificationCount > 0 && (
-              <span className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-[10px] rounded-full bg-red-500 text-white font-bold animate-pulse">
-                {notificationCount}
-              </span>
             )}
           </button>
         </div>
